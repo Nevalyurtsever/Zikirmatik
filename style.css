@@ -1,0 +1,123 @@
+:root{
+  --bg:#0f1226;
+  --card:#ffffff0f;
+  --border:#ffffff1a;
+  --text:#eef2ff;
+  --accent:#7c5cff;
+  --accent-2:#6ee7f0;
+  --warn:#e53935;
+  --gold:#ffeb3b;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #1c2147 0%, transparent 60%),
+    radial-gradient(1000px 500px at -10% 120%, #1b1f3f 0%, transparent 60%),
+    var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+}
+
+/* Kart */
+.app{
+  width:min(520px, 94vw);
+  backdrop-filter: blur(10px);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+/* Başlık */
+.header{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.brand{ display:flex; align-items:center; gap:10px; }
+.logo{
+  width:42px; height:42px; border-radius:12px;
+  background: linear-gradient(145deg, var(--accent-2), var(--accent));
+  box-shadow: 0 8px 24px rgba(124,92,255,.45);
+}
+.title{
+  font-size:1.8rem; font-weight:900; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gold);
+  text-shadow:
+    0 0 8px rgba(255, 235, 59, 0.8),
+    0 0 16px rgba(255, 193, 7, 0.6),
+    0 0 28px rgba(255, 193, 7, 0.5);
+  animation: glow 3s ease-in-out infinite;
+  margin:0;
+}
+@keyframes glow {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(255, 235, 59, 0.8),
+      0 0 16px rgba(255, 193, 7, 0.6),
+      0 0 28px rgba(255, 193, 7, 0.5);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(255, 235, 59, 1),
+      0 0 24px rgba(255, 193, 7, 0.9),
+      0 0 40px rgba(255, 193, 7, 0.7);
+  }
+}
+
+/* Sayaç */
+.counter-card{
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:18px 16px;
+  margin-top:8px;
+  background: linear-gradient(180deg, #ffffff08, transparent);
+}
+.count{
+  font-size:3.4rem; font-weight:900; text-align:center; line-height:1;
+  color:var(--gold);
+  text-shadow: 0 0 10px #ff0, 0 0 22px #ff8800, 0 0 38px #ff0;
+  letter-spacing:2px;
+}
+.hint{ text-align:center; opacity:.8; font-size:.95rem; margin-top:6px; }
+
+/* Butonlar */
+.actions{ display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+.btn{
+  user-select:none; touch-action:manipulation; cursor:pointer; border:none;
+  border-radius:16px; padding:14px 18px; font-weight:800; letter-spacing:.6px;
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+  outline:none;
+}
+.btn:active{ transform: translateY(1px) scale(.99); }
+
+/* Zikir */
+#buton{
+  min-width: 180px;
+  background: linear-gradient(145deg, var(--accent-2), var(--accent));
+  color:#0a041a;
+  box-shadow: 0 10px 30px -8px rgba(124,92,255,.6),
+              inset 0 8px 18px #ffffff40,
+              inset 0 -8px 18px #00000033;
+}
+#buton:hover{ filter:saturate(1.1) brightness(1.02); }
+
+/* Sıfırla */
+#resetBtn{
+  background:#e53935; color:#fff;
+  box-shadow: 0 10px 24px -8px rgba(229,57,53,.5);
+}
+#resetBtn:hover{ filter:brightness(1.05); }
+
+/* Alt bilgi */
+.footer{ margin-top:14px; text-align:center; opacity:.7; font-size:.9rem; }
+
+@media (max-width:440px){
+  .title{ font-size:1.5rem; }
+  .count{ font-size:2.6rem; }
+  #buton{ min-width: 150px; }
+}

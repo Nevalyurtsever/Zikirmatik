@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zikirmatik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" role="application" aria-label="Zikirmatik uygulaması">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1 class="title">Zikirmatik</h1>
+      </div>
+    </header>
+
+    <section class="counter-card" aria-live="polite">
+      <div class="count"><span id="mtn">0</span></div>
+      <div class="hint">Her dokunuşta bir artar</div>
+    </section>
+
+    <section class="actions">
+      <button id="buton" class="btn" aria-label="Zikir sayacını bir artır">Zikir</button>
+      <button id="resetBtn" class="btn" aria-label="Sayacı sıfırla">Sıfırla</button>
+    </section>
+
+    <p class="footer">İlerleme kaydedilir. Sayfayı kapatsan da kaldığın yerden devam eder.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
